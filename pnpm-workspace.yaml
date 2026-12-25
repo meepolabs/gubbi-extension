@@ -25,8 +25,8 @@ allowBuilds:
 # Security floors for advisories upstream has not shipped a fix for.
 #
 # Every one of these reaches the tree through BUILD/DEV tooling (wxt's
-# browser-launch stack, vite, postcss, eslint). The two dependencies that ship
-# inside the packaged extension are clean, so nothing vulnerable reaches a
+# browser-launch stack, vite, postcss, eslint). The one dependency that ships
+# inside the packaged extension (zod) is clean, so nothing vulnerable reaches a
 # user -- that bounds the blast radius to dev machines and CI, it does not make
 # the advisories ignorable.
 #
@@ -65,7 +65,7 @@ overrides:
   # no patched release, so the only floor would be a cross-major jump to 5.x;
   # a vulnerable 4.x copy fails the osv-scanner job instead, forcing a parent
   # upgrade. Copies resolving today: 1.x via minimatch@3.1.5 (multimatch <-
-  # web-ext-run <- wxt) and 5.x via minimatch 10 (eslint); the 2.x and 3.x
+  # web-ext-run <- wxt) and 5.x via minimatch 11 (eslint); the 2.x and 3.x
   # floors cover copies a future upgrade may pull in. All are dev tooling only;
   # none ships in the packaged extension.
   brace-expansion@1: ">=1.1.21 <2"
